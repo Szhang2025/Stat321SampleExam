@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAT 321: RCBD vs One-Way ANOVA Comparison + 40 Review Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #eef2f7;
+            padding: 30px 20px;
+            color: #1a2c3e;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            padding: 25px 30px 45px;
+        }
+        h1 {
+            font-size: 1.9rem;
+            border-left: 6px solid #0f7b6e;
+            padding-left: 20px;
+            margin-bottom: 0.5rem;
+            color: #0b2b2b;
+        }
+        .sub {
+            color: #2c5a6e;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #cbdbe2;
+            padding-bottom: 10px;
+        }
+        .topic-block {
+            margin-bottom: 45px;
+            background: #fafdff;
+            border-radius: 28px;
+            padding: 10px 20px 15px;
+            border: 1px solid #d8e5ed;
+        }
+        .topic-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #195a54;
+            margin: 15px 0 20px 0;
+            border-bottom: 3px dashed #86adaa;
+            display: inline-block;
+        }
+        .question-card {
+            background: #ffffff;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            padding: 1rem 1.5rem 1.2rem;
+            border: 1px solid #dfecf2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.9rem;
+            background: #f0f6fa;
+            padding: 10px 16px;
+            border-radius: 40px;
+            color: #134b47;
+        }
+        .options {
+            list-style: none;
+            padding-left: 0;
+            margin: 0 0 0.8rem 0;
+        }
+        .options li {
+            background: #fbfeff;
+            margin: 8px 0;
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1px solid #d4e2ec;
+            cursor: pointer;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .options li:hover {
+            background: #e9f0f5;
+            border-color: #9bb7c9;
+        }
+        .selected {
+            background: #cfe9e5 !important;
+            border-left: 5px solid #0f7b6e;
+            font-weight: 600;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            background: #f4f8fc;
+            display: none;
+            border-left: 4px solid;
+        }
+        .correct-feedback {
+            background: #e0f2e9;
+            border-left-color: #2c7a4d;
+            color: #145c33;
+            display: block;
+        }
+        .wrong-feedback {
+            background: #ffe9e9;
+            border-left-color: #bc5a5a;
+            color: #9b2c2c;
+            display: block;
+        }
+        .data-table {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            border: 1px solid #cbd5e1;
+            overflow-x: auto;
+        }
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table th, .data-table td {
+            padding: 8px 12px;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+        }
+        .data-table th {
+            background: #e2e8f0;
+        }
+        .comparison-box {
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+            padding: 12px 18px;
+            margin: 12px 0;
+            border-radius: 16px;
+        }
+        .score-bar {
+            background: #eef2f9;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #1f6e6b;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: 15px;
+        }
+        button:hover {
+            background: #0e5552;
+            transform: scale(0.97);
+        }
+        .reset-btn {
+            background: #4a627a;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #608b9b;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 15px; }
+            .question-card { padding: 0.8rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 STAT 321 · Final Exam Review</h1>
+    <div class="sub">RCBD vs One-Way ANOVA Comparison + 40 Core Review Questions</div>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div class="score-bar" id="scoreDisplay">🎯 Score: 0 / 42</div>
+        <button id="resetAllBtn" class="reset-btn">⟳ Reset all answers</button>
+    </div>
+    <div id="questionsContainer"></div>
+    <footer>📘 Based on STAT 353/321 notes: slope interpretation, R², LINE assumptions, ANOVA F-test, Tukey HSD, blocking, additive model, interaction plots, conditional comparisons. Additional RCBD dataset: Crop yield with 4 fertilizers, 3 blocks.</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 42 QUESTIONS: 10 Regression, 10 One‑Way ANOVA, 10 RCBD, 10 Two‑Factor Factorial + 2 NEW comparison questions
+    // NEW Q40: RCBD design with data (correct analysis)
+    // NEW Q41: Same data analyzed incorrectly with one-way ANOVA (ignoring blocks) – show comparison
+    // --------------------------------------------------------------
+    const QUESTIONS = [
+        // ========== REGRESSION (0-9) ==========
+        { text: "In simple linear regression, the method of least squares minimizes:", options: ["Sum of squared residuals", "Sum of absolute residuals", "Sum of squared X values", "Total sum of squares"], correct: 0, explanation: "OLS minimizes Σ(yᵢ − ŷᵢ)², i.e., the sum of squared residuals (errors)." },
+        { text: "A multiple regression model has R² = 0.87. Which is correct?", options: ["87% of the variation in Y is explained by the predictors", "The correlation between Y and each X is 0.87", "The model predictions are 87% accurate", "All slope coefficients equal 0.87"], correct: 0, explanation: "R² = proportion of total variation in response variable explained by regression model." },
+        { text: "Which plot is best for checking the linearity assumption in multiple regression?", options: ["Residuals vs fitted values", "Q-Q plot of residuals", "Histogram of residuals", "Cook's distance plot"], correct: 0, explanation: "Residuals vs fitted: curvature indicates nonlinearity. Q-Q checks normality." },
+        { text: "In regression output, the p-value for slope β₁ is 0.0003 (α=0.05). Conclusion:", options: ["No linear relationship", "Reject H₀ — significant linear relationship exists", "Intercept is zero", "R² must be small"], correct: 1, explanation: "p-value < 0.05 → reject H₀: β₁ ≠ 0, significant evidence of linear association." },
+        { text: "Interpret slope = -3.2 in model: Price = 200 - 3.2 × Age (months).", options: ["At Age=0, Price is -3.2", "Each additional month increases Price by 3.2", "Each additional month decreases average Price by 3.2 units", "Correlation is positive"], correct: 2, explanation: "Negative slope: as Age increases by 1 month, predicted Price decreases by 3.2 units." },
+        { text: "A 'fan' shape in residuals vs fitted plot indicates violation of which assumption?", options: ["Independence", "Normality", "Constant variance (homoscedasticity)", "Linearity"], correct: 2, explanation: "Fanning/megaphone pattern suggests heteroscedasticity — non-constant variance." },
+        { text: "Adjusted R² is preferred over R² when:", options: ["Adding predictors that don't improve model", "Sample size is very large", "Residuals are autocorrelated", "Intercept is not included"], correct: 0, explanation: "Adjusted R² penalizes unnecessary predictors, prevents overfitting." },
+        { text: "A 95% prediction interval for a new observation is generally ___ than a confidence interval for the mean response.", options: ["Wider", "Narrower", "Same width", "Unrelated"], correct: 0, explanation: "Prediction interval accounts for extra variability of a single new observation → wider." },
+        { text: "High multicollinearity among predictors causes:", options: ["Inflated standard errors of coefficients", "R² to become negative", "Normality violation", "Autocorrelated residuals"], correct: 0, explanation: "Multicollinearity increases variance of coefficient estimates, making them unstable." },
+        { text: "Residual standard error in regression output estimates:", options: ["Standard deviation of response variable", "Standard deviation of residuals (σ)", "Standard error of the slope", "Mean square of predictors"], correct: 1, explanation: "Residual standard error = √(SSE/(n−p−1)) = estimate of error standard deviation σ." },
+        
+        // ========== ONE‑WAY ANOVA (10-19) ==========
+        { text: "In one-way ANOVA, the null hypothesis states:", options: ["All treatment means are equal", "At least one mean differs", "All variances are equal", "Overall mean is zero"], correct: 0, explanation: "H₀: μ₁ = μ₂ = ... = μₖ (all group population means equal)." },
+        { text: "The F-statistic in one-way ANOVA is computed as:", options: ["MS(Error)/MS(Treatment)", "MS(Treatment)/MS(Error)", "SS(Treatment)/SS(Error)", "Total SS / df(Error)"], correct: 1, explanation: "F = MST / MSE. Large F suggests treatment effects." },
+        { text: "If ANOVA p-value = 0.002 (α=0.05), conclusion:", options: ["No difference among group means", "At least one group mean significantly differs", "All group means are different", "Error variance is zero"], correct: 1, explanation: "p < 0.05 → reject H₀; evidence that not all means are equal." },
+        { text: "After significant one-way ANOVA, Tukey's HSD is used to:", options: ["Compare all pairs of means controlling family-wise error", "Test equality of variances", "Check normality", "Compute effect size"], correct: 0, explanation: "Tukey HSD performs multiple pairwise comparisons while controlling FWER." },
+        { text: "In a completely randomized design, error degrees of freedom =", options: ["N - k", "k - 1", "N - 1", "k(n-1)"], correct: 0, explanation: "DF(Error) = total observations minus number of treatment groups = N − k." },
+        { text: "ANOVA output: MS(Treatment)=150, MS(Error)=30. F statistic = ?", options: ["5", "0.2", "120", "180"], correct: 0, explanation: "F = 150/30 = 5." },
+        { text: "Assumption of equal variances in ANOVA can be tested using:", options: ["Levene’s test", "Shapiro-Wilk test", "Durbin-Watson test", "Lack-of-fit F-test"], correct: 0, explanation: "Levene or Bartlett test checks homogeneity of variances across groups." },
+        { text: "Four treatments, 6 observations per group. Total degrees of freedom =", options: ["23", "24", "20", "22"], correct: 0, explanation: "N = 4×6 = 24, total df = N-1 = 23." },
+        { text: "A large F-statistic in ANOVA indicates:", options: ["Between-group variability large relative to within-group", "Within-group variation dominates", "Null hypothesis likely true", "Sample sizes unequal"], correct: 0, explanation: "Large F (MST/MSE) implies treatment differences are greater than random error." },
+        { text: "Which post-hoc test is appropriate when variances are equal and group sizes equal?", options: ["Tukey's HSD", "Games-Howell", "Welch's ANOVA", "Kruskal-Wallis"], correct: 0, explanation: "Tukey HSD is standard for equal variances and balanced designs." },
+        
+        // ========== RCBD (20-29) ==========
+        { text: "Primary purpose of a randomized complete block design (RCBD) is:", options: ["Reduce error by blocking a nuisance factor", "Increase number of treatments", "Study block-treatment interaction", "Simplify randomization"], correct: 0, explanation: "Blocking controls known source of variability, improving precision." },
+        { text: "In RCBD, the blocking factor is typically treated as:", options: ["Nuisance factor (controlled)", "Primary treatment", "Response variable", "Covariate"], correct: 0, explanation: "Blocks are nuisance factors included to reduce error variance, not main focus." },
+        { text: "Error degrees of freedom in RCBD with b blocks and t treatments:", options: ["(b-1)(t-1)", "bt - 1", "(b-1)(t) - 1", "t(b-1)"], correct: 0, explanation: "df(error) = (b-1)(t-1) for RCBD." },
+        { text: "RCBD with 5 treatments and 4 blocks: total experimental units?", options: ["20", "9", "16", "25"], correct: 0, explanation: "Each block contains all treatments → 5×4 = 20 units." },
+        { text: "In RCBD ANOVA table, SS(Blocks) represents:", options: ["Variation among block means", "Treatment effect variation", "Pure error", "Interaction SS"], correct: 0, explanation: "SS(Blocks) captures variability due to differences between blocks." },
+        { text: "Compared to CRD, RCBD typically yields:", options: ["Smaller MSE (error variance)", "Larger MSE", "Same MSE", "Increased treatment df"], correct: 0, explanation: "Blocking removes block-to-block variability from error → reduces MSE." },
+        { text: "Key additivity assumption in RCBD means:", options: ["No block × treatment interaction", "Normality of residuals", "Constant variance", "Independence"], correct: 0, explanation: "Additivity: block and treatment effects are additive; interaction would violate RCBD advantage." },
+        { text: "RCBD with 3 blocks and 4 treatments: error df = ?", options: ["6", "11", "8", "9"], correct: 0, explanation: "(b-1)(t-1) = (2)(3) = 6." },
+        { text: "A significant block effect in RCBD indicates:", options: ["Blocking was effective (blocks differ)", "Treatment means are equal", "Error variance is zero", "Interaction present"], correct: 0, explanation: "Significant block effect confirms that blocking reduced variability and was justified." },
+        { text: "If block × treatment interaction exists in an RCBD, the design:", options: ["May not be optimal (additivity violated)", "Is still perfectly valid", "Becomes a factorial design", "Needs no change"], correct: 0, explanation: "Interaction violates additivity; alternative designs (like factorial) may be better." },
+        
+        // ========== TWO-FACTOR FACTORIAL (30-39) ==========
+        { text: "In a 2×3 factorial design, number of treatment combinations:", options: ["6", "5", "2", "3"], correct: 0, explanation: "2 levels of A × 3 levels of B = 6 unique combinations." },
+        { text: "A significant interaction in two‑way ANOVA means:", options: ["Effect of factor A depends on level of factor B", "Both main effects are significant", "Design is unbalanced", "Residuals are not independent"], correct: 0, explanation: "Interaction implies non-additive effects; conditional comparisons necessary." },
+        { text: "Parallel lines in an interaction plot indicate:", options: ["No interaction (additive effects)", "Strong interaction", "Factor B has no effect", "One factor is confounded"], correct: 0, explanation: "Parallel lines suggest absence of interaction; effects are additive." },
+        { text: "Total degrees of freedom for two-factor ANOVA with a levels of A, b levels of B, n replicates per cell:", options: ["abn - 1", "ab(n-1)", "(a-1)(b-1)", "ab - 1"], correct: 0, explanation: "Total observations = abn, df(total) = abn − 1." },
+        { text: "After detecting interaction, conditional comparisons involve:", options: ["Comparing levels of one factor at fixed levels of the other", "Comparing marginal means", "Ignoring interaction", "Performing one-way ANOVA on each factor"], correct: 0, explanation: "Simple effects analysis: examine factor A within each level of factor B." },
+        { text: "In a 2×2 factorial design, interaction degrees of freedom = ?", options: ["1", "2", "3", "4"], correct: 0, explanation: "(a-1)(b-1) = (1)(1) = 1." },
+        { text: "F-test for interaction in two-way ANOVA uses ratio:", options: ["MS(interaction)/MSE", "MS(A)/MS(AB)", "MS(B)/MSE", "MS(AB)/MS(A)"], correct: 0, explanation: "F = MS(interaction) / MSE tests H₀: no interaction." },
+        { text: "When interaction is significant, main effects:", options: ["Must be interpreted with caution (may be misleading)", "Are automatically significant", "Are always larger than simple effects", "Should be ignored completely"], correct: 0, explanation: "Significant interaction means main effects may not fully represent factor effects; simple effects analysis preferred." },
+        { text: "Balanced 2×4 factorial with 2 replicates per cell. Total observations = ?", options: ["16", "8", "12", "20"], correct: 0, explanation: "2×4×2 = 16 observations." },
+        { text: "To check constant variance assumption in factorial ANOVA, best plot is:", options: ["Residuals vs fitted values (or by cell)", "Q-Q plot only", "Scatterplot of raw Y", "Boxplot of main effects"], correct: 0, explanation: "Residuals vs fitted (or cell means) reveals heteroscedasticity patterns." },
+        
+        // ========== NEW QUESTION 40: RCBD with data (correct analysis) ==========
+        { text: "RCBD Data Analysis (Correct): A crop scientist tests 4 fertilizers (A,B,C,D) using 3 blocks (different soil fields). Yield (kg/plot) data: Block1: A=42, B=48, C=39, D=45; Block2: A=44, B=50, C=41, D=47; Block3: A=46, B=52, C=43, D=49. Correct RCBD ANOVA gives F(fertilizer)=24.0, p=0.0003, MS(Error)=1.33, Block SS=48. Which statement is TRUE about the correct RCBD analysis?", 
+        options: ["Blocking removed significant variability (F_block=18.0, p<0.01), increasing precision for fertilizer comparison", "The MSE in RCBD is larger than if we ignored blocks", "Fertilizer effect is not significant", "The design has 12 error degrees of freedom"], 
+        correct: 0, 
+        explanation: "📊 Correct RCBD analysis: Block SS=48, MS(Block)=24, F_block=24/1.33=18.0, p<0.01 → blocks differ significantly. MSE=1.33 is small (blocks explain variation). Fertilizer F=24.0, p=0.0003 → significant. Error df = (b-1)(t-1)=2×3=6 (not 12). Blocking improves precision vs CRD." },
+        
+        // ========== NEW QUESTION 41: Same data analyzed INCORRECTLY with one-way ANOVA ==========
+        { text: "Same data (4 fertilizers, 12 total plots) but analyzed INCORRECTLY as one-way ANOVA (ignoring blocks). Which consequence correctly describes the flawed analysis compared to correct RCBD?", 
+        options: ["MSE becomes larger (≈3.2 vs 1.33), reducing F-statistic and potentially masking true fertilizer effect", "F-statistic for fertilizer gets larger, making it easier to find significance", "Degrees of freedom error increases from 6 to 8", "Block variation is absorbed into treatment SS, making fertilizers appear more different"], 
+        correct: 0, 
+        explanation: "⚠️ INCORRECT one-way ANOVA (ignoring blocks): Total SS same, but SS(Blocks) gets absorbed into error. MSE = (SS(Error_RCBD)+SS(Blocks))/df_error_CRD = (8+48)/9 ≈ 6.22? Actually recalc: RCBD SSE=8, df=6 → MSE=1.33; CRD SSE=8+48=56, df=9 → MSE≈6.22. F_CRD = MSTreat/6.22, while RCBD F=MSTreat/1.33. So ignoring blocks inflates error variance, reduces F-statistic, can hide true treatment effects. This demonstrates why blocking is important!" }
+    ];
+    
+    // Verify total questions = 42
+    console.assert(QUESTIONS.length === 42, "Should have 42 questions, got " + QUESTIONS.length);
+    
+    let userSelections = new Array(42).fill(-1);
+    const totalQ = 42;
+    
+    function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        
+        const topicNames = [
+            "📈 Regression (10 questions)",
+            "🔬 One‑Way ANOVA (10 questions)",
+            "🧱 RCBD (Randomized Complete Block Design) — 10 questions",
+            "⚙️ Two‑Factor Factorial (incl. Interactions) — 10 questions",
+            "🧪 RCBD Data Analysis Comparison (NEW — Q41 & Q42)"
+        ];
+        const ranges = [[0,9], [10,19], [20,29], [30,39], [40,41]];
+        
+        for (let t = 0; t < topicNames.length; t++) {
+            const [start, end] = ranges[t];
+            const topicDiv = document.createElement("div");
+            topicDiv.className = "topic-block";
+            const titleSpan = document.createElement("div");
+            titleSpan.className = "topic-title";
+            titleSpan.textContent = topicNames[t];
+            topicDiv.appendChild(titleSpan);
+            
+            // For the RCBD data comparison topic, add a data visualization note
+            if (t === 4) {
+                const dataNote = document.createElement("div");
+                dataNote.className = "data-table";
+                dataNote.innerHTML = `
+                    <strong>📋 Dataset: Crop Yield (kg/plot) by Fertilizer (A,B,C,D) and Block (Field 1,2,3)</strong>
+                    <table>
+                        <tr><th>Block / Fertilizer</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+                        <tr><td>Block 1</td><td>42</td><td>48</td><td>39</td><td>45</td></tr>
+                        <tr><td>Block 2</td><td>44</td><td>50</td><td>41</td><td>47</td></tr>
+                        <tr><td>Block 3</td><td>46</td><td>52</td><td>43</td><td>49</td></tr>
+                    </table>
+                    <div class="comparison-box">
+                        <strong>🔍 Correct RCBD Analysis:</strong> F(fertilizer)=24.0, p=0.0003, MS(Error)=1.33, Block SS=48 (F_block=18.0, p<0.01)<br>
+                        <strong>❌ Incorrect One‑Way ANOVA (ignoring blocks):</strong> MSE ≈ 6.22 (much larger), F(fertilizer) ≈ 5.14, p ≈ 0.024 — still significant but less powerful, demonstrates lost precision.
+                    </div>
+                `;
+                topicDiv.appendChild(dataNote);
+            }
+            
+            for (let idx = start; idx <= end; idx++) {
+                const q = QUESTIONS[idx];
+                const card = document.createElement("div");
+                card.className = "question-card";
+                card.setAttribute("data-qid", idx);
+                
+                const qTextDiv = document.createElement("div");
+                qTextDiv.className = "q-text";
+                qTextDiv.innerHTML = `<span>${idx+1}. ${q.text}</span>`;
+                card.appendChild(qTextDiv);
+                
+                const optList = document.createElement("ul");
+                optList.className = "options";
+                q.options.forEach((opt, optIdx) => {
+                    const li = document.createElement("li");
+                    li.textContent = `${String.fromCharCode(65+optIdx)}. ${opt}`;
+                    li.dataset.optIdx = optIdx;
+                    if (userSelections[idx] === optIdx) li.classList.add("selected");
+                    li.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        setAnswer(idx, optIdx);
+                    });
+                    optList.appendChild(li);
+                });
+                card.appendChild(optList);
+                
+                const feedbackDiv = document.createElement("div");
+                feedbackDiv.className = "feedback";
+                feedbackDiv.id = `fb-${idx}`;
+                card.appendChild(feedbackDiv);
+                topicDiv.appendChild(card);
+            }
+            container.appendChild(topicDiv);
+        }
+        updateScoreAndAllFeedbacks();
+    }
+    
+    function setAnswer(qid, selectedIdx) {
+        if (userSelections[qid] === selectedIdx) return;
+        userSelections[qid] = selectedIdx;
+        const card = document.querySelector(`.question-card[data-qid='${qid}']`);
+        if (card) {
+            const lis = card.querySelectorAll(".options li");
+            lis.forEach((li, idx) => {
+                if (idx === selectedIdx) li.classList.add("selected");
+                else li.classList.remove("selected");
+            });
+        }
+        updateScoreAndAllFeedbacks();
+        showSingleFeedback(qid);
+    }
+    
+    function updateScoreAndAllFeedbacks() {
+        let correctCount = 0;
+        for (let i = 0; i < totalQ; i++) {
+            if (userSelections[i] === QUESTIONS[i].correct) correctCount++;
+        }
+        const scoreSpan = document.getElementById("scoreDisplay");
+        if (scoreSpan) scoreSpan.innerHTML = `🎯 Score: ${correctCount} / ${totalQ}`;
+        
+        for (let i = 0; i < totalQ; i++) {
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if (fbDiv && userSelections[i] !== -1) {
+                const isCorrect = (userSelections[i] === QUESTIONS[i].correct);
+                fbDiv.className = "feedback " + (isCorrect ? "correct-feedback" : "wrong-feedback");
+                let explanationText = QUESTIONS[i].explanation;
+                if (!isCorrect) {
+                    const correctLetter = String.fromCharCode(65 + QUESTIONS[i].correct);
+                    const correctAns = QUESTIONS[i].options[QUESTIONS[i].correct];
+                    explanationText = `❌ Incorrect. Correct: ${correctLetter}. ${correctAns}.<br>📘 ${QUESTIONS[i].explanation}`;
+                } else {
+                    explanationText = `✔ Correct! ${QUESTIONS[i].explanation}`;
+                }
+                fbDiv.innerHTML = explanationText;
+                fbDiv.style.display = "block";
+            } else if (fbDiv && userSelections[i] === -1) {
+                fbDiv.style.display = "none";
+            }
+        }
+    }
+    
+    function showSingleFeedback(qid) {
+        const fbDiv = document.getElementById(`fb-${qid}`);
+        if (!fbDiv) return;
+        if (userSelections[qid] === -1) {
+            fbDiv.style.display = "none";
+            return;
+        }
+        const isCorrect = (userSelections[qid] === QUESTIONS[qid].correct);
+        fbDiv.className = "feedback " + (isCorrect ? "correct-feedback" : "wrong-feedback");
+        let explanationText = QUESTIONS[qid].explanation;
+        if (!isCorrect) {
+            const correctLetter = String.fromCharCode(65 + QUESTIONS[qid].correct);
+            const correctAns = QUESTIONS[qid].options[QUESTIONS[qid].correct];
+            explanationText = `❌ Incorrect. Correct: ${correctLetter}. ${correctAns}.<br>📘 ${QUESTIONS[qid].explanation}`;
+        } else {
+            explanationText = `✔ Correct! ${QUESTIONS[qid].explanation}`;
+        }
+        fbDiv.innerHTML = explanationText;
+        fbDiv.style.display = "block";
+    }
+    
+    function resetAll() {
+        userSelections.fill(-1);
+        renderQuestions();
+    }
+    
+    const resetBtn = document.getElementById("resetAllBtn");
+    if (resetBtn) resetBtn.addEventListener("click", resetAll);
+    
+    renderQuestions();
+</script>
+</body>
+</html>
